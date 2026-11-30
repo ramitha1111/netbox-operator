@@ -21,6 +21,10 @@ on:  # yamllint disable-line rule:truthy
   schedule:
     - cron: '41 6 * * 1'
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
